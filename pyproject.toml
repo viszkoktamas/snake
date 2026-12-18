@@ -1,0 +1,35 @@
+[project]
+name = "snake-game"
+version = "1.0.0"
+description = "A modern Snake game with procedural music"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["main", "snake_game"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100
+# The only exclusion: the entry-point guard, which would launch the game.
+exclude_also = ['if __name__ == "__main__":']
+
+[tool.mypy]
+strict = true
+files = ["main.py", "snake_game", "tools"]
+
+[tool.ruff]
+line-length = 92
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RET", "PL", "D"]
+ignore = ["D107", "D203", "D213", "PLR2004", "PLR0913", "PLR0911", "PLR0917", "D105"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D101", "D102", "D103", "D105", "PLC0415"]

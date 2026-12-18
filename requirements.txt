@@ -1,0 +1,7 @@
+# Runtime
+pygame>=2.6.1,<3
+numpy>=2.1,<3
+
+# Automated tests and coverage
+pytest>=8.3
+pytest-cov>=6.0
